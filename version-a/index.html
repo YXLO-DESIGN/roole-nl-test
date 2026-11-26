@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Boîte de réception (3) – Messagerie</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0..1,0&display=block" rel="stylesheet">
+<style>
+:root{--bg:#F6F8FC;--surface:#FFFFFF;--text:#1F1F1F;--text2:#444746;--text3:#5E5E5E;--line:rgba(100,121,143,.12);
+--search:#EAF1FB;--active:#D3E3FD;--compose:#C2E7FF;--blue:#0B57D0;--read:#F2F6FC;--hover:rgba(68,71,70,.08);}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;}
+body{background:var(--bg);color:var(--text);font-family:Roboto,Arial,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased;}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;width:1em;overflow:hidden;white-space:nowrap;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;user-select:none}
+.ms.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24}
+.ib{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#444746;flex:none}
+.ib:hover{background:var(--hover)}
+.ib .ms{font-size:20px}
+.gs{font-family:'Google Sans',Roboto,Arial,sans-serif}
+
+/* ---------- Desktop ---------- */
+.app{display:grid;grid-template-columns:256px 1fr 56px;grid-template-rows:64px 1fr;height:100vh}
+.top{grid-column:1/4;display:flex;align-items:center;padding:8px 8px 8px 16px;gap:4px}
+.brand{display:flex;align-items:center;gap:4px;width:232px;flex:none}
+.brand .mark{display:flex;align-items:center;gap:8px;padding-left:4px;color:#444746;font-size:22px}
+.brand .mark .ms{font-size:28px;color:#444746}
+.search{flex:1;max-width:720px;height:48px;background:var(--search);border-radius:24px;display:flex;align-items:center;padding:0 4px;gap:4px}
+.search span.ph{flex:1;font-size:16px;color:#444746;padding-left:4px}
+.top .right{margin-left:auto;display:flex;align-items:center;gap:4px;padding-right:4px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#8E24AA;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;margin-left:8px}
+.nav{padding:8px 0 0 8px;overflow:auto}
+.compose{display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 16px;background:var(--compose);border-radius:16px;font-size:14px;font-weight:500;color:#001D35;margin:0 0 16px 0;box-shadow:none;transition:box-shadow .2s}
+.compose:hover{box-shadow:0 1px 3px 0 rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.15)}
+.compose .ms{font-size:24px}
+.nav a{display:flex;align-items:center;gap:18px;height:32px;padding:0 12px 0 26px;margin-right:8px;border-radius:0 16px 16px 0;color:#202124;text-decoration:none;font-size:14px}
+.nav a:hover{background:var(--hover)}
+.nav a.on{background:var(--active);font-weight:700;color:#001D35}
+.nav a .n{margin-left:auto;font-size:12px;font-weight:700}
+.nav .lab{display:flex;align-items:center;justify-content:space-between;padding:16px 12px 8px 26px;font-size:16px;font-weight:500;color:#1F1F1F}
+.main{background:var(--surface);border-radius:16px;margin:0 0 16px 0;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.side{display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:12px}
+.side .dot{width:20px;height:20px;border-radius:4px}
+.bar{display:flex;align-items:center;height:48px;padding:0 16px 0 8px;gap:2px;flex:none}
+.bar .grow{flex:1}
+.bar .pg{font-size:12px;color:#5E5E5E;margin-right:8px}
+.tabs{display:flex;border-bottom:1px solid var(--line);flex:none}
+.tab{display:flex;align-items:center;gap:16px;height:56px;padding:0 16px;width:254px;font-size:14px;font-weight:500;color:#444746;position:relative}
+.tab.on{color:var(--blue)}
+.tab.on::after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--blue)}
+.tab .ms{font-size:20px}
+.list{overflow:auto;flex:1}
+.row{display:flex;align-items:center;height:40px;padding:0 16px 0 10px;border-bottom:1px solid var(--line);background:var(--read);cursor:pointer;position:relative}
+.row.unread{background:#fff}
+.row:hover{box-shadow:inset 1px 0 0 #dadce0,inset -1px 0 0 #dadce0,0 1px 2px 0 rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);z-index:1}
+.row .ck{width:20px;height:20px;margin:0 6px 0 4px;color:#444746;opacity:.6}
+.row .st{color:#444746;opacity:.6}
+.row .st.on{color:#F4B400;opacity:1}
+.row .from{width:168px;flex:none;padding:0 32px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1F1F1F}
+.row .sub{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#5E5E5E}
+.row .sub b{font-weight:400;color:#1F1F1F}
+.row.unread .from,.row.unread .sub b,.row.unread .time{font-weight:700;color:#1F1F1F}
+.row .time{width:72px;flex:none;text-align:right;font-size:12px;color:#5E5E5E;padding-left:8px}
+.row .av,.row .meta2,.row .st2{display:none}
+
+/* Lecture */
+.read{display:none;flex-direction:column;flex:1;min-height:0}
+body.reading .read{display:flex}
+body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
+.msgscroll{overflow:auto;flex:1;padding-bottom:40px}
+.subj{display:flex;align-items:center;gap:8px;padding:20px 16px 8px 72px}
+.subj h1{font-family:'Google Sans',Roboto,Arial,sans-serif;font-size:22px;font-weight:400;line-height:28px;margin:0;color:#1F1F1F}
+.chip{display:inline-flex;align-items:center;gap:2px;height:20px;padding:0 4px 0 6px;border-radius:4px;background:#DDDDDD;color:#444746;font-size:12px;white-space:nowrap}
+.chip .ms{font-size:14px}
+.subj .acts{margin-left:auto;display:flex}
+.mhead{display:flex;align-items:flex-start;padding:16px 16px 0 16px;gap:16px}
+.mhead .av{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:18px;flex:none}
+.mhead .who{flex:1;min-width:0;padding-top:2px}
+.mhead .l1{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.mhead .name{font-weight:700;font-size:14px;color:#1F1F1F}
+.mhead .addr{font-size:12px;color:#5E5E5E}
+.mhead .unsub{font-size:12px;color:#5E5E5E;text-decoration:underline;margin-left:4px}
+.mhead .l2{font-size:12px;color:#5E5E5E;margin-top:2px;display:flex;align-items:center}
+.mhead .l2 .ms{font-size:18px}
+.mhead .when{font-size:12px;color:#5E5E5E;white-space:nowrap;padding-top:6px}
+.mhead .ra{display:flex;align-items:center}
+.mbody{padding:20px 16px 0 72px}
+.replybar{display:flex;gap:12px;padding:32px 16px 0 72px}
+.pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border:1px solid #747775;border-radius:18px;color:#444746;font-size:14px;font-weight:500}
+.pill .ms{font-size:18px}
+.fab,.bnav,.msearch,.mtop,.mlabel,.mtime{display:none}
+.snack{position:fixed;left:24px;bottom:24px;background:#323232;color:#fff;border-radius:4px;padding:14px 16px;font-size:14px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px 0 rgba(0,0,0,.14);transform:translateY(120px);transition:transform .25s;z-index:50;max-width:calc(100% - 48px)}
+.snack.on{transform:none}
+
+/* ---------- App mobile ---------- */
+@media (max-width:720px){
+ body{background:#fff}
+ .app{display:block;height:auto;min-height:100vh}
+ .top,.nav,.side,.tabs,.bar{display:none!important}
+ .main{border-radius:0;margin:0;overflow:visible}
+ .msearch{display:flex;align-items:center;gap:4px;margin:8px 16px;height:48px;border-radius:28px;background:#E9EEF6;padding:0 4px 0 4px;position:sticky;top:8px;z-index:5}
+ .msearch .ph{flex:1;font-size:16px;color:#444746;padding-left:4px}
+ .msearch .avatar{margin:0 4px 0 0}
+ .mlabel{display:block;padding:12px 16px 4px;font-size:12px;color:#444746;font-weight:500}
+ body.reading .msearch,body.reading .mlabel{display:none}
+ .list{overflow:visible}
+ .row{height:auto;align-items:flex-start;padding:12px 16px;border:0;background:#fff;gap:16px}
+ .row.unread{background:#fff}
+ .row:hover{box-shadow:none}
+ .row .ck,.row .st{display:none}
+ .row .av{display:inline-flex;width:40px;height:40px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-size:18px;flex:none}
+ .row .meta2{display:block;flex:1;min-width:0}
+ .row .from,.row .sub,.row .time{display:none}
+ .meta2 .l1{display:flex;align-items:baseline;gap:8px}
+ .meta2 .f{flex:1;min-width:0;font-size:16px;line-height:22px;color:#444746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .meta2 .t{font-size:12px;color:#444746}
+ .meta2 .s{display:block;font-size:14px;line-height:20px;color:#444746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .meta2 .p{display:block;font-size:14px;line-height:20px;color:#444746;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:28px}
+ .row.unread .meta2 .f,.row.unread .meta2 .s,.row.unread .meta2 .t{font-weight:700;color:#1F1F1F}
+ .row .st2{display:block;position:absolute;right:12px;bottom:10px;color:#444746}
+ .fab{display:inline-flex;position:fixed;right:16px;bottom:96px;height:56px;align-items:center;gap:12px;padding:0 20px 0 16px;border-radius:16px;background:var(--compose);color:#001D35;font-weight:500;font-size:14px;box-shadow:0 1px 3px 0 rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);z-index:6}
+ .fab .ms{font-size:24px}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;height:80px;background:#F3F6FC;justify-content:space-around;align-items:flex-start;padding-top:12px;z-index:6}
+ .bnav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;font-weight:500;color:#444746;width:96px}
+ .bnav .pillic{width:64px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;position:relative}
+ .bnav .on .pillic{background:var(--compose)}
+ .bnav .badge{position:absolute;top:2px;left:36px;background:#B3261E;color:#fff;font-size:11px;font-weight:500;border-radius:8px;padding:0 4px;line-height:16px}
+ .list{padding-bottom:96px}
+ body.reading .fab,body.reading .bnav{display:none}
+ .mtop{display:none}
+ body.reading .mtop{display:flex;align-items:center;height:56px;padding:0 4px;position:sticky;top:0;background:#fff;z-index:5}
+ .mtop .grow{flex:1}
+ .subj{padding:8px 16px 4px 16px;flex-wrap:wrap}
+ .subj h1{font-size:22px;line-height:28px}
+ .subj .acts{display:none}
+ .mhead{padding:16px 16px 0 16px;gap:12px}
+ .mhead .addr,.mhead .unsub,.mhead .when,.mhead .ra .ib:first-child{display:none}
+ .mhead .mtime{display:inline;font-size:12px;color:#5E5E5E;margin-left:4px}
+ .mhead .name{white-space:nowrap}
+ .mhead .name{font-size:14px}
+ .mbody{padding:16px 0 0 0}
+ .replybar{padding:24px 16px 0 16px}
+ .pill{flex:1;justify-content:center}
+ .snack{left:16px;right:16px;bottom:16px;max-width:none}
+}
+</style>
+</head>
+<body data-variant="a" data-theme="quotidien">
+<!-- Prototype de test utilisateur (A/B NL Roole Média, version A, thème quotidien). Interface inspirée d'un webmail, sans marque tierce. -->
+<div class="app">
+ <header class="top">
+  <div class="brand"><button class="ib " data-fake="menu" aria-label="menu"><span class="ms">menu</span></button><span class="mark"><span class="ms">mail</span><span>Messagerie</span></span></div>
+  <div class="search"><button class="ib " data-fake="search" aria-label="search"><span class="ms">search</span></button><span class="ph">Rechercher dans les messages</span><button class="ib " data-fake="tune" aria-label="tune"><span class="ms">tune</span></button></div>
+  <div class="right"><button class="ib " data-fake="help" aria-label="help"><span class="ms">help</span></button><button class="ib " data-fake="settings" aria-label="settings"><span class="ms">settings</span></button><button class="ib " data-fake="apps" aria-label="apps"><span class="ms">apps</span></button><span class="avatar">J</span></div>
+ </header>
+ <nav class="nav">
+  <button class="compose" data-fake="compose"><span class="ms">edit</span>Nouveau message</button>
+  <a class="on" href="#" data-back-inbox><span class="ms fill">inbox</span>Boîte de réception<span class="n">3</span></a>
+  <a href="#"><span class="ms">star</span>Messages suivis</a>
+  <a href="#"><span class="ms">schedule</span>En attente</a>
+  <a href="#"><span class="ms">label_important</span>Importants</a>
+  <a href="#"><span class="ms">send</span>Messages envoyés</a>
+  <a href="#"><span class="ms">draft</span>Brouillons</a>
+  <a href="#"><span class="ms">expand_more</span>Plus</a>
+  <div class="lab">Libellés<span class="ms">add</span></div>
+ </nav>
+ <main class="main">
+  <div class="msearch"><button class="ib " data-fake="menu" aria-label="menu"><span class="ms">menu</span></button><span class="ph">Rechercher dans les e-mails</span><span class="avatar">J</span></div>
+  <div class="mlabel">Principale</div>
+  <div class="bar listbar"><span class="ck ms" style="opacity:.6;padding:0 6px 0 8px">check_box_outline_blank</span><button class="ib " data-fake="arrow_drop_down" aria-label="arrow_drop_down"><span class="ms">arrow_drop_down</span></button><button class="ib " data-fake="refresh" aria-label="refresh"><span class="ms">refresh</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button><span class="grow"></span><span class="pg">1–50 sur 2 318</span><button class="ib " data-fake="chevron_left" aria-label="chevron_left"><span class="ms">chevron_left</span></button><button class="ib " data-fake="chevron_right" aria-label="chevron_right"><span class="ms">chevron_right</span></button></div>
+  <div class="tabs"><div class="tab on"><span class="ms fill">inbox</span>Principale</div><div class="tab"><span class="ms">sell</span>Promotions</div><div class="tab"><span class="ms">group</span>Réseaux sociaux</div></div>
+  <div class="list"><div class="row unread" data-id="nl" data-sender="Roole Média">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#1F1F1F">R</span>
+<span class="from">Roole Média</span>
+<span class="sub"><b>Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</b> - L&#x27;essentiel de l&#x27;actu auto de la quinzaine.</span>
+<span class="time">11:35</span>
+<span class="meta2"><span class="l1"><span class="f">Roole Média</span><span class="t">11:35</span></span><span class="s">Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</span><span class="p">L&#x27;essentiel de l&#x27;actu auto de la quinzaine.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row unread" data-sender="Camille Martin">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#7B1FA2">C</span>
+<span class="from">Camille Martin</span>
+<span class="sub"><b>Dîner samedi ?</b> - Coucou ! On se fait toujours ce dîner samedi soir ? Je peux apporter le dessert, dis-moi ce qui t&#x27;arrange.</span>
+<span class="time">10:12</span>
+<span class="meta2"><span class="l1"><span class="f">Camille Martin</span><span class="t">10:12</span></span><span class="s">Dîner samedi ?</span><span class="p">Coucou ! On se fait toujours ce dîner samedi soir ? Je peux apporter le dessert, dis-moi ce qui t&#x27;arrange.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row unread" data-sender="Atelier Vélo Lumière">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#00796B">A</span>
+<span class="from">Atelier Vélo Lumière</span>
+<span class="sub"><b>Votre vélo est prêt</b> - Bonjour, la révision de votre vélo est terminée. Vous pouvez venir le récupérer aux heures d&#x27;ouverture.</span>
+<span class="time">09:48</span>
+<span class="meta2"><span class="l1"><span class="f">Atelier Vélo Lumière</span><span class="t">09:48</span></span><span class="s">Votre vélo est prêt</span><span class="p">Bonjour, la révision de votre vélo est terminée. Vous pouvez venir le récupérer aux heures d&#x27;ouverture.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Mutuelle Horizon">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#1565C0">M</span>
+<span class="from">Mutuelle Horizon</span>
+<span class="sub"><b>Votre relevé de remboursements de novembre</b> - Bonjour, votre relevé de remboursements est disponible dans votre espace adhérent.</span>
+<span class="time">08:03</span>
+<span class="meta2"><span class="l1"><span class="f">Mutuelle Horizon</span><span class="t">08:03</span></span><span class="s">Votre relevé de remboursements de novembre</span><span class="p">Bonjour, votre relevé de remboursements est disponible dans votre espace adhérent.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Thomas Bernard">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#EF6C00">T</span>
+<span class="from">Thomas Bernard</span>
+<span class="sub"><b>Re: Photos des vacances</b> - Merci pour les photos ! Celle du col est géniale, je la mets en fond d&#x27;écran.</span>
+<span class="time">26 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">Thomas Bernard</span><span class="t">26 nov.</span></span><span class="s">Re: Photos des vacances</span><span class="p">Merci pour les photos ! Celle du col est géniale, je la mets en fond d&#x27;écran.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="APE École Jules Ferry">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#C62828">A</span>
+<span class="from">APE École Jules Ferry</span>
+<span class="sub"><b>Marché de Noël : besoin de bénévoles</b> - Chers parents, le marché de Noël aura lieu le 12 décembre. Nous cherchons des bénévoles pour tenir les stands.</span>
+<span class="time">26 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">APE École Jules Ferry</span><span class="t">26 nov.</span></span><span class="s">Marché de Noël : besoin de bénévoles</span><span class="p">Chers parents, le marché de Noël aura lieu le 12 décembre. Nous cherchons des bénévoles pour tenir les stands.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Boutique Lin &amp; Co">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#5D4037">B</span>
+<span class="from">Boutique Lin &amp; Co</span>
+<span class="sub"><b>Votre commande n°48213 a été expédiée</b> - Bonne nouvelle : votre colis est en route. Livraison estimée sous 2 à 3 jours ouvrés.</span>
+<span class="time">25 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">Boutique Lin &amp; Co</span><span class="t">25 nov.</span></span><span class="s">Votre commande n°48213 a été expédiée</span><span class="p">Bonne nouvelle : votre colis est en route. Livraison estimée sous 2 à 3 jours ouvrés.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Votre mairie">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#2E7D32">V</span>
+<span class="from">Votre mairie</span>
+<span class="sub"><b>Collecte des encombrants : nouvelles dates</b> - Les prochaines collectes des encombrants auront lieu les 3 et 17 décembre. Pensez à vous inscrire.</span>
+<span class="time">25 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">Votre mairie</span><span class="t">25 nov.</span></span><span class="s">Collecte des encombrants : nouvelles dates</span><span class="p">Les prochaines collectes des encombrants auront lieu les 3 et 17 décembre. Pensez à vous inscrire.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Agence Immo Sud">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#455A64">A</span>
+<span class="from">Agence Immo Sud</span>
+<span class="sub"><b>Nouvelle estimation de votre bien</b> - Suite à notre visite, voici l&#x27;estimation actualisée de votre bien ainsi que les ventes récentes du quartier.</span>
+<span class="time">24 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">Agence Immo Sud</span><span class="t">24 nov.</span></span><span class="s">Nouvelle estimation de votre bien</span><span class="p">Suite à notre visite, voici l&#x27;estimation actualisée de votre bien ainsi que les ventes récentes du quartier.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div><div class="row" data-sender="Tennis Club Municipal">
+<span class="ck ms">check_box_outline_blank</span><button class="st ib" aria-label="Suivre"><span class="ms">star</span></button>
+<span class="av" style="background:#AD1457">T</span>
+<span class="from">Tennis Club Municipal</span>
+<span class="sub"><b>Planning des cours – décembre</b> - Retrouvez en pièce jointe le planning des cours collectifs du mois de décembre.</span>
+<span class="time">24 nov.</span>
+<span class="meta2"><span class="l1"><span class="f">Tennis Club Municipal</span><span class="t">24 nov.</span></span><span class="s">Planning des cours – décembre</span><span class="p">Retrouvez en pièce jointe le planning des cours collectifs du mois de décembre.</span></span>
+<button class="st2 st ib" aria-label="Suivre"><span class="ms">star</span></button>
+</div></div>
+
+  <section class="read" aria-label="Message">
+   <div class="bar"><button class="ib" data-back aria-label="arrow_back"><span class="ms">arrow_back</span></button><button class="ib " data-fake="archive" aria-label="archive"><span class="ms">archive</span></button><button class="ib " data-fake="report" aria-label="report"><span class="ms">report</span></button><button class="ib " data-fake="delete" aria-label="delete"><span class="ms">delete</span></button><span style="width:12px"></span><button class="ib " data-fake="mail" aria-label="mail"><span class="ms">mail</span></button><button class="ib " data-fake="schedule" aria-label="schedule"><span class="ms">schedule</span></button><button class="ib " data-fake="add_task" aria-label="add_task"><span class="ms">add_task</span></button><span style="width:12px"></span><button class="ib " data-fake="drive_file_move" aria-label="drive_file_move"><span class="ms">drive_file_move</span></button><button class="ib " data-fake="label" aria-label="label"><span class="ms">label</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button><span class="grow"></span><span class="pg">1 sur 2 318</span><button class="ib " data-fake="chevron_left" aria-label="chevron_left"><span class="ms">chevron_left</span></button><button class="ib " data-fake="chevron_right" aria-label="chevron_right"><span class="ms">chevron_right</span></button></div>
+   <div class="mtop"><button class="ib" data-back aria-label="Retour"><span class="ms">arrow_back</span></button><span class="grow"></span><button class="ib " data-fake="archive" aria-label="archive"><span class="ms">archive</span></button><button class="ib " data-fake="delete" aria-label="delete"><span class="ms">delete</span></button><button class="ib " data-fake="mail" aria-label="mail"><span class="ms">mail</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button></div>
+   <div class="msgscroll">
+    <div class="subj"><h1>Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</h1><span class="chip">Boîte de réception<span class="ms">close</span></span><span class="acts"><button class="ib " data-fake="print" aria-label="print"><span class="ms">print</span></button><button class="ib " data-fake="open_in_new" aria-label="open_in_new"><span class="ms">open_in_new</span></button></span></div>
+    <div class="mhead">
+     <span class="av" style="background:#1F1F1F">R</span>
+     <div class="who"><div class="l1"><span class="name">Roole Média</span><span class="mtime">11:35</span><span class="addr">&lt;redaction@roole.fr&gt;</span><a class="unsub" href="#" data-fake="unsubscribe">Se désabonner</a></div>
+      <div class="l2">à moi<span class="ms">arrow_drop_down</span></div></div>
+     <span class="when">11:35 (il y a 2 minutes)</span>
+     <span class="ra"><button class="ib " data-fake="star" aria-label="star"><span class="ms">star</span></button><button class="ib " data-fake="reply" aria-label="reply"><span class="ms">reply</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button></span>
+    </div>
+    <div class="mbody"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td align="center">
+<table role="presentation" class="nl" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:separate;background:#FFFFFF;border-radius:16px;text-align:left;">
+<tr><td bgcolor="#1F1F1F" style="background:#1F1F1F;border-radius:16px 16px 0 0;padding:12px 20px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="middle" width="107" style="width:107px;"><a href="https://media.roole.fr/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=header-logo" data-block="header-logo" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/logo-roole-media@2x.png" width="107" height="76" alt="Roole Média" style="display:block;width:107px;height:76px;border:0;"></a></td>
+<td valign="middle" align="right"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;font-weight:400;color:#A5A5A5;text-align:right;">27 novembre 2026</p></td>
+</tr></table></td></tr><tr><td bgcolor="#1F1F1F" style="background:#1F1F1F;border-top:8px solid #353535;padding:32px 20px 32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:0.72px;text-transform:uppercase;color:#A5A5A5;">L&#x27;essentiel de la quinzaine</p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#FFFFFF;margin-top:4px;">En 30 secondes</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:32px;"><tr><td style="padding:0 0 24px 0;"><a href="https://media.roole.fr/quotidien/au-volant/vos-donnees-de-controle-technique-ont-peut-etre-fuite-voici-les-risques-et-comment-vous-proteger?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sommaire-1" data-block="sommaire-1" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top" width="52" style="width:52px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#FF77F4;text-align:center;">1.</p></td>
+<td valign="top" style="padding-left:4px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#FFFFFF;">Vos données de contrôle technique ont peut-être fuité, voici les risques et comment vous protéger</p></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #353535;"><a href="https://media.roole.fr/transition/territoires/jusqua-6-000-euro-de-prime-en-plus-voici-les-regions-qui-proposent-des-aides-pour-lachat-dune-voiture-electrique?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sommaire-2" data-block="sommaire-2" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top" width="52" style="width:52px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#FFD100;text-align:center;">2.</p></td>
+<td valign="top" style="padding-left:4px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#FFFFFF;">Jusqu&#x27;à 6 000 € de prime en plus : voici les régions qui proposent des aides pour l&#x27;achat d&#x27;une voiture électrique</p></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #353535;"><a href="https://media.roole.fr/quotidien/au-volant/avec-un-peage-a-8-50-la69-nest-pas-lautoroute-la-plus-chere-de-france-voici-le-top-10?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sommaire-3" data-block="sommaire-3" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top" width="52" style="width:52px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#00E364;text-align:center;">3.</p></td>
+<td valign="top" style="padding-left:4px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#FFFFFF;">Avec un péage à 8,50 €, l’A69 n’est pas l’autoroute la plus chère de France : voici le top 10</p></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #353535;"><a href="https://media.roole.fr/transition/voiture-propre/ces-villes-francaises-ou-le-stationnement-est-gratuit-pour-les-voitures-electriques-et-celles-qui-ont-fait-machine-arriere?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sommaire-4" data-block="sommaire-4" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top" width="52" style="width:52px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#FF77F4;text-align:center;">4.</p></td>
+<td valign="top" style="padding-left:4px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#FFFFFF;">Ces villes françaises où le stationnement est gratuit pour les voitures électriques (et celles qui ont fait machine arrière)</p></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 0 0;border-top:1px solid #353535;"><a href="https://media.roole.fr/quotidien/reglementation/fiscalite-des-voitures-de-collection-quelle-imposition-a-la-revente?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sommaire-5" data-block="sommaire-5" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top" width="52" style="width:52px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#00E364;text-align:center;">5.</p></td>
+<td valign="top" style="padding-left:4px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;color:#FFFFFF;">Fiscalité des voitures de collection : quelle imposition à la revente ?</p></td>
+</tr></table></a></td></tr></table>
+</td></tr><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#0D0D0D;">À la Une</p>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<a href="https://media.roole.fr/quotidien/au-volant/gasoil-a-2-40-pourquoi-les-prix-des-carburants-ont-autant-flambe-en-2026?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=une-image" data-block="une-image" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="https://assets.prod.roole.fr/data/assets/medium_Eva_vignette_media_fa7ac91c0c.png" width="335" alt="" style="display:block;width:100%;height:188px;object-fit:cover;border-radius:12px;border:0;"></a>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<a href="https://media.roole.fr/quotidien/au-volant/gasoil-a-2-40-pourquoi-les-prix-des-carburants-ont-autant-flambe-en-2026?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=une-titre" data-block="une-titre" target="_blank" style="text-decoration:none;color:inherit;display:block;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700;color:#0D0D0D;">Gasoil à 2,40 € : pourquoi les prix des carburants ont autant flambé en 2026</p></a>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:28px;font-weight:400;color:#0D0D0D;margin-top:4px;">Pourquoi l’essence et le gasoil coûtent-ils aussi cher en France en 2026 ? Le conflit au Moyen-Orient ne suffit pas à tout expliquer. Approvisionnement, raffinage, taxes… Notre décryptage vidéo vous aide à comprendre ce qui fait grimper la facture et présente des pistes pour réduire votre budget auto.</p>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+<td align="center" bgcolor="#FFD100" height="56" style="height:56px;background:#FFD100;border-radius:16px;padding:0 20px;">
+<a href="https://media.roole.fr/quotidien/au-volant/gasoil-a-2-40-pourquoi-les-prix-des-carburants-ont-autant-flambe-en-2026?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=une-bouton" data-block="une-bouton" target="_blank" style="display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;letter-spacing:0.32px;color:#0D0D0D;text-decoration:none;line-height:56px;">Lire l&#x27;article</a>
+</td></tr></table>
+</td></tr><tr><td bgcolor="#FFF6CC" style="background:#FFF6CC;padding:32px 24px;"><table role="presentation" width="56" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+<td width="56" height="56" align="center" valign="middle" bgcolor="#FFD100" style="width:56px;height:56px;background:#FFD100;border-radius:16px;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:32px;line-height:36px;font-weight:700;color:#0D0D0D;text-align:center;">?</p></td></tr></table>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:0.72px;text-transform:uppercase;color:#6E6E6E;">L'article mystère</p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;margin-top:12px;">Trajets courts, passage face à la route trop précoce… Une étude Ipsos révèle les mauvaises habitudes des parents en voiture.</p>
+<div style="height:12px;line-height:12px;font-size:0;">&nbsp;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr>
+<td align="center" bgcolor="#0D0D0D" height="56" style="height:56px;background:#0D0D0D;border-radius:16px;padding:0 20px;">
+<a href="https://media.roole.fr/quotidien/equipement/siege-bebe-cette-mauvaise-habitude-que-prennent-3-parents-sur-4-sur-les-trajets-courts?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=mystere" data-block="mystere" target="_blank" style="display:block;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:700;letter-spacing:0.32px;color:#FFFFFF;text-decoration:none;line-height:56px;">Découvrir l&#x27;article</a>
+</td></tr></table></td></tr><tr><td bgcolor="#FFFFFF" style="background:#FFFFFF;padding:32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">Aussi cette quinzaine</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td style="padding:0 0 24px 0;"><a href="https://media.roole.fr/transition/voiture-propre/norme-euro-7-ce-qui-change-pour-les-voitures-neuves-des-le-29-novembre-2026?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-1" data-block="liste-1" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">Norme Euro 7 : ce qui change pour les voitures neuves dès le 29 novembre 2026</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_voitures_neuves_alignees_norme_euro_7_b3523cc9ad.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/transition/voiture-propre/recharge-electrique-pas-chere-les-meilleures-offres-de-novembre-decembre-2026?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-2" data-block="liste-2" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">Recharge électrique pas chère : les meilleures offres de novembre-décembre 2026</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_i_Stock_479609930_38507e5a37.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/transition/voiture-propre/rouler-au-bioethanol-e85-avantages-et-inconvenients?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-3" data-block="liste-3" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">Rouler au Superéthanol-E85 : avantages et inconvénients</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_pompe_superethanol_E85_station_essence_zoom_e0344b5072.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/transition/voiture-propre/jusqua-1-600-pour-acheter-une-voiture-electrique-doccasion-en-occitanie-etes-vous-concerne?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-4" data-block="liste-4" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">Jusqu’à 1 600 € pour acheter une voiture électrique d’occasion en Occitanie : êtes-vous concerné ?</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_RB_VE_branche_borne_1_44827737ff.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/quotidien/au-volant/carburants-pourquoi-1-station-service-sur-5-est-en-rupture-dans-le-grand-est?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-5" data-block="liste-5" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">Carburants : pourquoi 1 station-service sur 5 est en rupture dans le Grand Est</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_PXL_20260916_202005952_a03d43cebf.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 24px 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/transition/territoires/il-faut-avoir-de-lempathie-et-aimer-discuter-le-quotidien-de-ces-chauffeurs-benevoles-pour-seniors?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-6" data-block="liste-6" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">« Il faut avoir de l&#x27;empathie et aimer discuter » : le quotidien de ces chauffeurs bénévoles pour seniors</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_RB_dame_agee_voiture_bleue_covoiturage_99caf6440f.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr><tr><td style="padding:23px 0 0 0;border-top:1px solid #E7E7E7;"><a href="https://media.roole.fr/evasion/patrimoine/gta-6-est-enfin-la-ces-voitures-reelles-ou-fictives-que-les-jeux-video-ont-rendues-cultes?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=liste-7" data-block="liste-7" target="_blank" style="text-decoration:none;color:inherit;display:block;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
+<td valign="top"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#0D0D0D;">GTA 6 est (enfin) là : ces voitures, réelles ou fictives, que les jeux vidéo ont rendues cultes</p></td>
+<td width="16" style="width:16px;font-size:0;line-height:0;">&nbsp;</td>
+<td valign="top" width="80" style="width:80px;"><img src="https://assets.prod.roole.fr/data/assets/thumbnail_La_mythique_M3_GTR_de_NFS_Most_Wanted_reproduite_et_et_exposee_en_reel_par_BMW_227826c014.jpg" width="80" height="80" alt="" style="display:block;width:80px;height:80px;object-fit:cover;border-radius:8px;border:0;"></td>
+</tr></table></a></td></tr></table>
+</td></tr><tr><td bgcolor="#FFC9FB" style="background:#FFC9FB;padding:32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">Road trip du moment</p>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<a href="https://media.roole.fr/evasion/voyager-en-france/loin-de-la-foule-de-saint-tropez-une-provence-plus-secrete-est-a-decouvrir-dans-ce-road-trip?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=roadtrip-image" data-block="roadtrip-image" target="_blank" style="text-decoration:none;color:inherit;display:block;"><div style="border:4px solid #FF77F4;border-radius:12px;overflow:hidden;height:180px;"><img src="https://assets.prod.roole.fr/data/assets/medium_rocher_de_cotignac_roadtrip_dans_le_Var_219bd03ec0.jpg" width="327" alt="" style="display:block;width:100%;height:180px;object-fit:cover;border:0;"></div></a>
+<div style="height:16px;line-height:16px;font-size:0;">&nbsp;</div>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:700;letter-spacing:0.72px;text-transform:uppercase;color:#6E6E6E;">PACA<span style="padding:0 4px;">·</span>2 jours</p>
+<a href="https://media.roole.fr/evasion/voyager-en-france/loin-de-la-foule-de-saint-tropez-une-provence-plus-secrete-est-a-decouvrir-dans-ce-road-trip?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=roadtrip-titre" data-block="roadtrip-titre" target="_blank" style="text-decoration:none;color:inherit;display:block;"><p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;margin-top:8px;">Loin de la foule de Saint-Tropez : une Provence plus secrète est à découvrir dans ce road trip</p></a>
+</td></tr><tr><td bgcolor="#FFFFFF" align="center" style="background:#FFFFFF;border-top:8px solid #E7E7E7;padding:32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;text-align:center;">Cette newsletter vous a-t-elle été utile ?</p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:400;color:#6E6E6E;text-align:center;margin-top:8px;">1 = pas du tout, 5 = très utile. Un clic suffit.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:16px auto 0 auto;"><tr><td style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td width="54" height="54" align="center" valign="middle" style="width:54px;height:54px;border:1px solid #BBBBBB;border-radius:12px;"><a href="https://tally.so/r/mYeRJB?rating=1&amp;email=*|EMAIL|*?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sondage-1" data-block="sondage-1" target="_blank" style="text-decoration:none;display:block;line-height:54px;"><span style="font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">1</span></a></td></tr></table></td><td style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td width="54" height="54" align="center" valign="middle" style="width:54px;height:54px;border:1px solid #BBBBBB;border-radius:12px;"><a href="https://tally.so/r/mYeRJB?rating=2&amp;email=*|EMAIL|*?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sondage-2" data-block="sondage-2" target="_blank" style="text-decoration:none;display:block;line-height:54px;"><span style="font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">2</span></a></td></tr></table></td><td style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td width="54" height="54" align="center" valign="middle" style="width:54px;height:54px;border:1px solid #BBBBBB;border-radius:12px;"><a href="https://tally.so/r/mYeRJB?rating=3&amp;email=*|EMAIL|*?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sondage-3" data-block="sondage-3" target="_blank" style="text-decoration:none;display:block;line-height:54px;"><span style="font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">3</span></a></td></tr></table></td><td style="padding:0 8px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td width="54" height="54" align="center" valign="middle" style="width:54px;height:54px;border:1px solid #BBBBBB;border-radius:12px;"><a href="https://tally.so/r/mYeRJB?rating=4&amp;email=*|EMAIL|*?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sondage-4" data-block="sondage-4" target="_blank" style="text-decoration:none;display:block;line-height:54px;"><span style="font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">4</span></a></td></tr></table></td><td style="padding:0 0px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:separate;"><tr><td width="54" height="54" align="center" valign="middle" style="width:54px;height:54px;border:1px solid #BBBBBB;border-radius:12px;"><a href="https://tally.so/r/mYeRJB?rating=5&amp;email=*|EMAIL|*?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=sondage-5" data-block="sondage-5" target="_blank" style="text-decoration:none;display:block;line-height:54px;"><span style="font-family:Helvetica,Arial,sans-serif;font-size:20px;line-height:26px;font-weight:700;color:#0D0D0D;">5</span></a></td></tr></table></td></tr></table>
+</td></tr><tr><td bgcolor="#1F1F1F" style="background:#1F1F1F;border-radius:0 0 16px 16px;padding:32px 20px;">
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:18px;line-height:24px;font-weight:700;color:#FFFFFF;">Une question, un sujet à nous proposer ?</p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;font-weight:400;color:#A5A5A5;margin-top:8px;">Répondez simplement à cet e-mail : la rédaction lit tous les messages.</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:24px;"><tr><td style="padding-right:12px;"><a href="https://www.instagram.com/roole_fr/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=footer-instagram" data-block="footer-instagram" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/icon-instagram@2x.png" width="40" height="40" alt="Instagram" style="display:block;width:40px;height:40px;border:0;"></a></td><td style="padding-right:12px;"><a href="https://www.facebook.com/RooleFr?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=footer-facebook" data-block="footer-facebook" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/icon-facebook@2x.png" width="40" height="40" alt="Facebook" style="display:block;width:40px;height:40px;border:0;"></a></td><td style="padding-right:12px;"><a href="https://www.linkedin.com/company/club-identicar/?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=footer-linkedin" data-block="footer-linkedin" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/icon-linkedin@2x.png" width="40" height="40" alt="LinkedIn" style="display:block;width:40px;height:40px;border:0;"></a></td><td style="padding-right:12px;"><a href="#tiktok-url-a-fournir" data-block="footer-tiktok" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/icon-tiktok@2x.png" width="40" height="40" alt="TikTok" style="display:block;width:40px;height:40px;border:0;"></a></td><td style="padding-right:0px;"><a href="https://www.youtube.com/user/identicarTV?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=footer-youtube" data-block="footer-youtube" target="_blank" style="text-decoration:none;color:inherit;display:block;"><img src="img/icon-youtube@2x.png" width="40" height="40" alt="YouTube" style="display:block;width:40px;height:40px;border:0;"></a></td></tr></table>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:400;color:#A5A5A5;margin-top:24px;">Vous avez reçu cet e-mail car vous avez souhaité recevoir la newsletter de Roole Media.</p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:400;color:#A5A5A5;margin-top:8px;"><a href="https://www.roole.fr/charte-de-confidentialite?utm_source=newsletter&amp;utm_medium=email&amp;utm_campaign=nl-test-a-quotidien&amp;utm_content=footer-confidentialite" data-block="footer-confidentialite" target="_blank" style="color:#A5A5A5;text-decoration:underline;">Consultez notre charte de confidentialité</a></p>
+<p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:400;color:#A5A5A5;margin-top:8px;">Roole est une marque d'IDENTICAR SAS, société de courtage en assurance, immatriculée à l'ORIAS sous le numéro N° 09.052.611 : registre des intermédiaires d'assurance accessible sur https://www.orias.fr.</p>
+</td></tr>
+</table></td></tr></table></div>
+    <div class="replybar"><button class="pill" data-fake="reply"><span class="ms">reply</span>Répondre</button><button class="pill" data-fake="forward"><span class="ms">forward</span>Transférer</button></div>
+   </div>
+  </section>
+ </main>
+ <aside class="side"><span class="ib ms">calendar_month</span><span class="ib ms">lightbulb</span><span class="ib ms">task_alt</span><span class="ib ms">person</span><span class="ib ms">add</span></aside>
+</div>
+<button class="fab" data-fake="compose"><span class="ms">edit</span>Nouveau message</button>
+<div class="bnav"><div class="on"><span class="pillic"><span class="ms fill">mail</span><span class="badge">3</span></span>E-mails</div><div><span class="pillic"><span class="ms">videocam</span></span>Visio</div></div>
+<div class="snack" id="snack" role="status"></div>
+<script>
+(function(){
+  var VARIANT = document.body.getAttribute('data-variant'), THEME = document.body.getAttribute('data-theme');
+  var PID = new URLSearchParams(location.search).get('participant');
+  var t0 = Date.now(), opened = false, maxDepth = 0, clicks = [];
+  function emit(ev, data){
+    var payload = Object.assign({source:'roole-nl-test', participant:PID, variant:VARIANT, theme:THEME, event:ev, t:Date.now()-t0}, data||{});
+    try{ (window.dataLayer = window.dataLayer || []).push(payload); }catch(e){}
+    try{ if(window.parent && window.parent !== window) window.parent.postMessage(payload, '*'); }catch(e){}
+    try{ window.dispatchEvent(new CustomEvent('roole-nl-test', {detail:payload})); }catch(e){}
+    try{ if(PID && location.protocol.indexOf('http') === 0 && navigator.sendBeacon) navigator.sendBeacon('/api/event', new Blob([JSON.stringify(payload)], {type:'application/json'})); }catch(e){}
+    if(window.console) console.log('[test NL]', payload);
+  }
+  window.rooleNlTest = {variant:VARIANT, get clicks(){return clicks.slice();}, get scrollDepth(){return maxDepth;}};
+  var snack = document.getElementById('snack'), st;
+  function toast(msg){ snack.textContent = msg; snack.classList.add('on'); clearTimeout(st); st = setTimeout(function(){snack.classList.remove('on');}, 2600); }
+
+  function openMail(){
+    document.body.classList.add('reading');
+    var row = document.querySelector('.row[data-id="nl"]'); if(row){ row.classList.remove('unread'); }
+    window.scrollTo(0,0); var sc = document.querySelector('.msgscroll'); if(sc) sc.scrollTop = 0;
+    if(!opened){ opened = true; emit('open_email'); } else emit('reopen_email');
+    if(location.hash !== '#mail') history.pushState({mail:true}, '', '#mail');
+  }
+  function closeMail(){ document.body.classList.remove('reading'); emit('back_to_inbox'); }
+  document.querySelectorAll('.row').forEach(function(r){
+    r.addEventListener('click', function(ev){
+      if(ev.target.closest('.st,.st2,.ck')) return;
+      if(r.getAttribute('data-id') === 'nl') openMail();
+      else { emit('click_other_email', {sender:r.getAttribute('data-sender')}); toast('Message hors test'); }
+    });
+  });
+  document.querySelectorAll('.st,.st2').forEach(function(s){ s.addEventListener('click', function(ev){ ev.stopPropagation(); s.classList.toggle('on'); s.querySelector('.ms').classList.toggle('fill'); }); });
+  document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ history.back(); }); });
+  window.addEventListener('popstate', function(){ if(document.body.classList.contains('reading')) closeMail(); });
+  if(location.hash === '#mail') openMail();
+
+  // Clics dans la newsletter : on enregistre et on n'ouvre pas le site (contexte de test).
+  document.querySelector('.mbody').addEventListener('click', function(ev){
+    var a = ev.target.closest('a'); if(!a) return;
+    ev.preventDefault();
+    var block = a.getAttribute('data-block') || 'inconnu';
+    clicks.push(block);
+    emit('click_link', {block:block, href:a.getAttribute('href'), rank:clicks.length});
+    toast('Lien enregistré');
+  });
+  // Profondeur de scroll dans le message (25 / 50 / 75 / 100 %)
+  function depth(){
+    if(!document.body.classList.contains('reading')) return;
+    var nl = document.querySelector('.mbody .nl'); if(!nl) return;
+    var r = nl.getBoundingClientRect(), vh = window.innerHeight;
+    var seen = Math.min(1, Math.max(0, (vh - r.top) / r.height));
+    [25,50,75,100].forEach(function(s){ if(seen*100 >= s && maxDepth < s){ maxDepth = s; emit('scroll_depth', {percent:s}); } });
+  }
+  window.addEventListener('scroll', depth, {passive:true});
+  document.querySelector('.msgscroll').addEventListener('scroll', depth, {passive:true});
+  document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); if(a.hasAttribute('data-back-inbox') && document.body.classList.contains('reading')) history.back(); }); });
+  document.querySelectorAll('[data-fake]').forEach(function(b){ b.addEventListener('click', function(){ emit('click_ui', {control:b.getAttribute('data-fake')}); }); });
+  emit('view_inbox');
+})();
+</script>
+</body></html>
