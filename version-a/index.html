@@ -89,7 +89,7 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
 .replybar{display:flex;gap:12px;padding:32px 16px 0 72px}
 .pill{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border:1px solid #747775;border-radius:18px;color:#444746;font-size:14px;font-weight:500}
 .pill .ms{font-size:18px}
-.fab,.bnav,.msearch,.mtop,.mlabel,.mtime{display:none}
+.fab,.bnav,.msearch,.mtop,.mlabel,.mtime,.mstar,.munsub,.mmore,.pill.rnd{display:none}
 .snack{position:fixed;left:24px;bottom:24px;background:#323232;color:#fff;border-radius:4px;padding:14px 16px;font-size:14px;box-shadow:0 3px 5px -1px rgba(0,0,0,.2),0 6px 10px 0 rgba(0,0,0,.14);transform:translateY(120px);transition:transform .25s;z-index:50;max-width:calc(100% - 48px)}
 .snack.on{transform:none}
 
@@ -143,6 +143,51 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
  .replybar{padding:24px 16px 0 16px}
  .pill{flex:1;justify-content:center}
  .snack{left:16px;right:16px;bottom:16px;max-width:none}
+ /* Lecture mobile, calée sur l'app iOS (capture du 26/11) */
+ .bnav{height:calc(64px + env(safe-area-inset-bottom));background:#EFF2F7;align-items:center;padding:0 0 env(safe-area-inset-bottom)}
+ .bnav div{width:auto;flex:1}
+ .bnav .pillic{width:64px;height:32px}
+ .bnav .ms{font-size:24px;color:#1F1F1F}
+ .bnav .on .pillic{background:#C9E5FC}
+ .bnav .badge{top:-6px;left:34px;background:#C74031;font-size:12px;line-height:18px;border-radius:9px;padding:0 6px;white-space:nowrap}
+ .fab{bottom:calc(80px + env(safe-area-inset-bottom))}
+ body.reading{background:#F0F3F8}
+ body.reading .main{background:transparent}
+ body.reading .bnav{display:flex}
+ body.reading .mtop{height:auto;padding:8px 16px 0;background:#F0F3F8;gap:0}
+ .gl{background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05);box-shadow:0 1px 6px rgba(0,0,0,.06);color:#1F1F1F}
+ .gl .ms{font-size:24px}
+ .gl.circ{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none}
+ .gl.circ .ms{font-size:22px}
+ .gl.grp{width:267px;height:44px;border-radius:22px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;flex:none}
+ .gl.grp button{width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%}
+ .subj{display:block;position:relative;padding:19px 64px 0 24px}
+ .subj h1{display:inline;font-size:26px;line-height:32px;font-weight:400;color:#1F1F1F;margin-right:8px}
+ .subj .chip{display:inline-flex;vertical-align:4px;height:19px;padding:0 6px;border-radius:4px;background:#D6E2FA;color:#1C419A;font-size:13px}
+ .subj .chip .ms{display:none}
+ .mstar{display:inline-flex;position:absolute;right:16px;top:50%;margin-top:-4px;width:40px;height:40px;align-items:center;justify-content:center;color:#444746}
+ .mstar .ms{font-size:26px}
+ .mhead{background:#fff;margin:60px 8px 0;border-radius:18px 18px 0 0;padding:16px 12px 0 16px;gap:16px;align-items:flex-start}
+ .mhead .who{padding-top:0;min-width:0}
+ .mhead .l1{display:block}
+ .mhead .name{display:block;font-size:16px;line-height:22px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .mhead .mtime{display:block;margin:0;font-size:14px;line-height:20px;color:#444746}
+ .mhead .l2{font-size:14px;line-height:20px;color:#444746;margin-top:2px}
+ .mhead .l2 .ms{font-size:20px;margin-left:8px}
+ .mhead .ra{display:none}
+ .munsub{display:block;flex:none;font-size:16px;line-height:22px;color:#0B57D0;text-decoration:none;padding-top:0;white-space:nowrap}
+ .mmore{display:inline-flex;flex:none;width:32px;height:22px;align-items:center;justify-content:center;color:#444746;margin-left:12px}
+ .mmore .ms{font-size:24px}
+ .mbody{background:#fff;margin:0 8px;padding:20px 0 calc(150px + env(safe-area-inset-bottom))}
+ .msgscroll{padding-bottom:0}
+ .replybar{display:none}
+ body.reading .replybar{display:flex;position:fixed;left:0;right:0;bottom:calc(64px + env(safe-area-inset-bottom));gap:4px;padding:8px;background:#EDEFF4;z-index:6}
+ .replybar .pill{flex:1;height:44px;border:0;border-radius:22px;background:#2D6599;color:#fff;font-size:16px;font-weight:500;gap:16px;padding:0 16px}
+ .replybar .pill .ms{font-size:22px}
+ .replybar .pill.rnd{display:inline-flex;flex:none;width:44px;padding:0;gap:0}
+ body.reading .snack{bottom:calc(132px + env(safe-area-inset-bottom))}
+ .snack{opacity:0;pointer-events:none;transition:opacity .2s,transform .25s}
+ .snack.on{opacity:1}
 }
 </style>
 </head>
@@ -254,14 +299,14 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
 
   <section class="read" aria-label="Message">
    <div class="bar"><button class="ib" data-back aria-label="arrow_back"><span class="ms">arrow_back</span></button><button class="ib " data-fake="archive" aria-label="archive"><span class="ms">archive</span></button><button class="ib " data-fake="report" aria-label="report"><span class="ms">report</span></button><button class="ib " data-fake="delete" aria-label="delete"><span class="ms">delete</span></button><span style="width:12px"></span><button class="ib " data-fake="mail" aria-label="mail"><span class="ms">mail</span></button><button class="ib " data-fake="schedule" aria-label="schedule"><span class="ms">schedule</span></button><button class="ib " data-fake="add_task" aria-label="add_task"><span class="ms">add_task</span></button><span style="width:12px"></span><button class="ib " data-fake="drive_file_move" aria-label="drive_file_move"><span class="ms">drive_file_move</span></button><button class="ib " data-fake="label" aria-label="label"><span class="ms">label</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button><span class="grow"></span><span class="pg">1 sur 2 318</span><button class="ib " data-fake="chevron_left" aria-label="chevron_left"><span class="ms">chevron_left</span></button><button class="ib " data-fake="chevron_right" aria-label="chevron_right"><span class="ms">chevron_right</span></button></div>
-   <div class="mtop"><button class="ib" data-back aria-label="Retour"><span class="ms">arrow_back</span></button><span class="grow"></span><button class="ib " data-fake="archive" aria-label="archive"><span class="ms">archive</span></button><button class="ib " data-fake="delete" aria-label="delete"><span class="ms">delete</span></button><button class="ib " data-fake="mail" aria-label="mail"><span class="ms">mail</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button></div>
+   <div class="mtop"><button class="gl circ" data-back aria-label="Retour"><span class="ms">arrow_back_ios_new</span></button><span class="grow"></span><div class="gl grp"><button data-fake="assist" aria-label="Assistant"><span class="ms">auto_awesome</span></button><button data-fake="archive" aria-label="Archiver"><span class="ms">archive</span></button><button data-fake="delete" aria-label="Supprimer"><span class="ms">delete</span></button><button data-fake="mark_unread" aria-label="Marquer comme non lu"><span class="ms">mark_email_unread</span></button><button data-fake="more_horiz" aria-label="Plus"><span class="ms">more_horiz</span></button></div></div>
    <div class="msgscroll">
-    <div class="subj"><h1>Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</h1><span class="chip">Boîte de réception<span class="ms">close</span></span><span class="acts"><button class="ib " data-fake="print" aria-label="print"><span class="ms">print</span></button><button class="ib " data-fake="open_in_new" aria-label="open_in_new"><span class="ms">open_in_new</span></button></span></div>
+    <div class="subj"><h1>Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</h1><span class="chip">Boîte de réception<span class="ms">close</span></span><button class="mstar" data-fake="star" aria-label="Suivre"><span class="ms">star</span></button><span class="acts"><button class="ib " data-fake="print" aria-label="print"><span class="ms">print</span></button><button class="ib " data-fake="open_in_new" aria-label="open_in_new"><span class="ms">open_in_new</span></button></span></div>
     <div class="mhead">
      <span class="av" style="background:#1F1F1F">R</span>
      <div class="who"><div class="l1"><span class="name">Roole Média</span><span class="mtime">11:35</span><span class="addr">&lt;redaction@roole.fr&gt;</span><a class="unsub" href="#" data-fake="unsubscribe">Se désabonner</a></div>
-      <div class="l2">à moi<span class="ms">arrow_drop_down</span></div></div>
-     <span class="when">11:35 (il y a 2 minutes)</span>
+      <div class="l2">à moi<span class="ms">expand_more</span></div></div>
+     <a class="munsub" href="#" data-fake="unsubscribe">Se désabonner</a><button class="mmore" data-fake="more_horiz" aria-label="Plus"><span class="ms">more_horiz</span></button><span class="when">11:35 (il y a 2 minutes)</span>
      <span class="ra"><button class="ib " data-fake="star" aria-label="star"><span class="ms">star</span></button><button class="ib " data-fake="reply" aria-label="reply"><span class="ms">reply</span></button><button class="ib " data-fake="more_vert" aria-label="more_vert"><span class="ms">more_vert</span></button></span>
     </div>
     <div class="mbody"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr><td align="center">
@@ -361,14 +406,14 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
 <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:400;color:#A5A5A5;margin-top:8px;">Roole est une marque d'IDENTICAR SAS, société de courtage en assurance, immatriculée à l'ORIAS sous le numéro N° 09.052.611 : registre des intermédiaires d'assurance accessible sur https://www.orias.fr.</p>
 </td></tr>
 </table></td></tr></table></div>
-    <div class="replybar"><button class="pill" data-fake="reply"><span class="ms">reply</span>Répondre</button><button class="pill" data-fake="forward"><span class="ms">forward</span>Transférer</button></div>
+    <div class="replybar"><button class="pill" data-fake="reply"><span class="ms">reply</span>Répondre</button><button class="pill" data-fake="forward"><span class="ms">forward</span>Transférer</button><button class="pill rnd" data-fake="chat" aria-label="Discuter"><span class="ms">chat_bubble</span></button></div>
    </div>
   </section>
  </main>
  <aside class="side"><span class="ib ms">calendar_month</span><span class="ib ms">lightbulb</span><span class="ib ms">task_alt</span><span class="ib ms">person</span><span class="ib ms">add</span></aside>
 </div>
 <button class="fab" data-fake="compose"><span class="ms">edit</span>Nouveau message</button>
-<div class="bnav"><div class="on"><span class="pillic"><span class="ms fill">mail</span><span class="badge">3</span></span>E-mails</div><div><span class="pillic"><span class="ms">videocam</span></span>Visio</div></div>
+<div class="bnav"><div class="on" aria-label="E-mails"><span class="pillic"><span class="ms fill">mail</span><span class="badge">3</span></span></div><div aria-label="Chat"><span class="pillic"><span class="ms">chat_bubble</span><span class="badge">1</span></span></div><div aria-label="Visio"><span class="pillic"><span class="ms">videocam</span></span></div></div>
 <div class="snack" id="snack" role="status"></div>
 <script>
 (function(){
