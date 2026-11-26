@@ -192,7 +192,7 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
 </style>
 <script async src="https://uzeo.app/t.js" data-site="site_21014f1e3cdfdfe166"></script>
 </head>
-<body data-variant="a" data-theme="quotidien">
+<body class="reading" data-variant="a" data-theme="quotidien">
 <!-- Prototype de test utilisateur (A/B NL Roole Média, version A, thème quotidien). Interface inspirée d'un webmail, sans marque tierce. -->
 <div class="app">
  <header class="top">
@@ -438,9 +438,7 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
     var row = document.querySelector('.row[data-id="nl"]'); if(row){ row.classList.remove('unread'); }
     window.scrollTo(0,0); var sc = document.querySelector('.msgscroll'); if(sc) sc.scrollTop = 0;
     if(!opened){ opened = true; emit('open_email'); } else emit('reopen_email');
-    if(location.hash !== '#mail') history.pushState({mail:true}, '', '#mail');
   }
-  function closeMail(){ document.body.classList.remove('reading'); emit('back_to_inbox'); }
   document.querySelectorAll('.row').forEach(function(r){
     r.addEventListener('click', function(ev){
       if(ev.target.closest('.st,.st2,.ck')) return;
@@ -449,9 +447,9 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
     });
   });
   document.querySelectorAll('.st,.st2').forEach(function(s){ s.addEventListener('click', function(ev){ ev.stopPropagation(); s.classList.toggle('on'); s.querySelector('.ms').classList.toggle('fill'); }); });
-  document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ history.back(); }); });
-  window.addEventListener('popstate', function(){ if(document.body.classList.contains('reading')) closeMail(); });
-  if(location.hash === '#mail') openMail();
+  // Page d'accueil = le mail ouvert. Le retour vers la boîte est désactivé (clic seulement enregistré).
+  document.querySelectorAll('[data-back]').forEach(function(b){ b.addEventListener('click', function(){ emit('click_ui', {control:'back'}); }); });
+  openMail();
 
   // Clics dans la newsletter : on enregistre et on n'ouvre pas le site (contexte de test).
   document.querySelector('.mbody').addEventListener('click', function(ev){
@@ -472,9 +470,8 @@ body.reading .tabs,body.reading .list,body.reading .bar.listbar{display:none}
   }
   window.addEventListener('scroll', depth, {passive:true});
   document.querySelector('.msgscroll').addEventListener('scroll', depth, {passive:true});
-  document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault(); if(a.hasAttribute('data-back-inbox') && document.body.classList.contains('reading')) history.back(); }); });
+  document.querySelectorAll('.nav a').forEach(function(a){ a.addEventListener('click', function(ev){ ev.preventDefault();  }); });
   document.querySelectorAll('[data-fake]').forEach(function(b){ b.addEventListener('click', function(){ emit('click_ui', {control:b.getAttribute('data-fake')}); }); });
-  emit('view_inbox');
 })();
 </script>
 </body></html>
