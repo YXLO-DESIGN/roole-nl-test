@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<script async src="https://staging.okkly.app/t.js" data-site="site_d85c96abbe37aa216b"></script>
 <meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only">
 <title>Gasoil à 2,40 €, norme Euro 7, recharge pas chère, contrôle technique…</title>
 <style>body{margin:0;padding:0;background:#F7F7F7;-webkit-text-size-adjust:100%;} table{border-collapse:collapse;} img{-ms-interpolation-mode:bicubic;} p{margin:0;}</style>
@@ -89,7 +88,7 @@
 <p style="margin:0;font-family:Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:400;color:#A5A5A5;margin-top:8px;">Roole est une marque d'IDENTICAR SAS, société de courtage en assurance, immatriculée à l'ORIAS sous le numéro N° 09.052.611 : registre des intermédiaires d'assurance accessible sur https://www.orias.fr.</p>
 </td></tr>
 </table></td></tr></table>
-<div class="snack" id="snack" role="status"></div><div class="done" id="done" role="status"><div><p style="margin:0 0 8px;font:700 20px/26px Helvetica,Arial,sans-serif;color:#0D0D0D;">Merci, votre choix est enregistré.</p><p style="margin:0;font:16px/24px Helvetica,Arial,sans-serif;color:#6E6E6E;">Appuyez sur le bouton noir en bas à droite de l'écran pour continuer.</p></div></div><style>.snack{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:#323232;color:#fff;border-radius:4px;padding:14px 16px;font:14px Arial,sans-serif;transform:translateY(120px);transition:transform .25s}.snack.on{transform:none}</style><style>.done{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(247,247,247,.96);z-index:20;text-align:center}.done.on{display:flex}.done>div{max-width:320px}</style><script>
+<div class="snack" id="snack" role="status"></div><style>.snack{position:fixed;left:16px;right:16px;bottom:16px;max-width:420px;margin:0 auto;background:#323232;color:#fff;border-radius:4px;padding:14px 16px;font:14px Arial,sans-serif;transform:translateY(120px);transition:transform .25s}.snack.on{transform:none}</style><script>
 (function(){
   var V = document.body.getAttribute('data-variant'), t0 = Date.now(), maxDepth = 0, n = 0;
   function emit(ev, d){ var p = Object.assign({source:'roole-nl-test', test:'comparatif-interne', variant:V, event:ev, t:Date.now()-t0}, d||{});
@@ -97,10 +96,9 @@
     try{ if(window.parent && window.parent !== window) window.parent.postMessage(p, '*'); }catch(e){}
     try{ window.dispatchEvent(new CustomEvent('roole-nl-test', {detail:p})); }catch(e){} }
   var snack = document.getElementById('snack'), st;
-  // Seul le premier clic compte : il termine la lecture, comme si le lecteur partait sur le site.
-  document.addEventListener('click', function(ev){ var a = ev.target.closest('a'); if(!a) return; ev.preventDefault(); if(n > 0) return; n++;
+  document.addEventListener('click', function(ev){ var a = ev.target.closest('a'); if(!a) return; ev.preventDefault(); n++;
     emit('click_link', {block:a.getAttribute('data-block')||'inconnu', href:a.getAttribute('href'), rank:n, scroll:maxDepth});
-    var o = document.getElementById('done'); o.classList.add('on'); }, true);
+    snack.textContent = 'Lien enregistré'; snack.classList.add('on'); clearTimeout(st); st = setTimeout(function(){ snack.classList.remove('on'); }, 2000); });
   function depth(){ var nl = document.querySelector('.nl'); var r = nl.getBoundingClientRect();
     var seen = Math.min(1, Math.max(0, (innerHeight - r.top) / r.height));
     [25,50,75,100].forEach(function(s){ if(seen*100 >= s && maxDepth < s){ maxDepth = s; emit('scroll_depth', {percent:s}); } }); }
