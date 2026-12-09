@@ -1,7 +1,7 @@
 # Test NL Roole Média
 
-- version-a → https://roole-nl-test-version-a.vercel.app : comparatif V1 « Édito »
-- version-b → https://roole-nl-test-version-b.vercel.app : comparatif V2 « Sommaire »
+- version-a → https://roole-nl-test-version-a.vercel.app : V1 « Édito », renommée A
+- version-b → https://roole-nl-test-version-b.vercel.app : V2 « Sommaire », renommée B
 
 Chaque commit sur main redéploie les deux versions.
 Anciennes versions A/B (30/11, avec tuile mystère `.mystery`) : commit `cc30efd`.
